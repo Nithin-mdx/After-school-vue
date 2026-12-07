@@ -22,7 +22,17 @@
 
     <!-- lessons page shows when showCart is false -->
     <main v-if="!showCart">
+      <!-- search and teacher use the server sort is done here -->
       <section class="controls">
+        <label>Search
+          <input type="search" v-model="query" @input="loadLessons" placeholder="topic, location, price, spaces...">
+        </label>
+        <label>Teacher
+          <select v-model="tchr" @change="loadLessons">
+            <option value="">All teachers</option>
+            <option v-for="t in teachers" :key="t._id" :value="t._id">{{ t.firstName }} {{ t.lastName }}</option>
+          </select>
+        </label>
         <label>Sort by
           <select v-model="sortBy">
             <option value="topic">Subject</option>

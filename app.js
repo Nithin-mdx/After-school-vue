@@ -18,14 +18,18 @@ Vue.createApp({
   data() {
     return {
       lessons: [],
+      teachers: [],
       cart: [], // one item per space
       showCart: false, // false shows lessons true shows cart
-      error: '',
+      query: '', // search box text
+      tchr: '', // selected teacher id
       sortBy: 'topic',
       sortOrd: 'asc',
       name: '',
       phone: '',
       msg: '', // order confirmation msg
+      error: '',
+      requestNo: 0, // stops old search results showing
     }
   },
 
@@ -65,10 +69,17 @@ Vue.createApp({
   },
 
   methods: {
-    // gets all lessons from the server
+    // gets lessons from the server
+    // uses /search if theres a search or teacher otherwise /lessons
     loadLessons() {
-      return request('/lessons')
-        .then(data => { this.lessons = data; this.error = '' })
+      const params = new URLSearchParams()
+      if (this.query.trim()) params.set('q', this.query.trim())
+      if (this.tchr) params.set('teacher', this.tchr)
+      const url = params.toString() ? '/search?' + params : '/lessons'
+      // only keep the newest reply
+      const thisRequest = ++this.requestNo
+      return request(url)
+        .then(data => { if (thisRequest === this.requestNo) { this.lessons = data; this.error = '' } })
         .catch(err => { this.error = 'Could not load lessons: ' + err.message })
     },
 
@@ -117,8 +128,9 @@ Vue.createApp({
     },
   },
 
-  // loads lessons when the page opens
+  // loads lessons and teachers when the page opens
   mounted() {
     this.loadLessons()
+    request('/teachers').then(t => { this.teachers = t }).catch(() => {})
   },
 }).mount('#app')
