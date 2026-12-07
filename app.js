@@ -93,13 +93,27 @@ Vue.createApp({
       this.msg = ''
     },
 
-    // checks the form then shows the msg
+    // posts the order then puts the new spaces then shows the msg
     checkout() {
       if (!this.canCheckout) return
-      this.msg = `Thank you ${this.name.trim()}! Your order for ${this.cart.length} space(s) has been submitted.`
-      this.cart = []
-      this.name = ''
-      this.phone = ''
+      const order = { name: this.name.trim(), phone: this.phone, lessonIDs: this.cart.map(l => l._id) }
+      // new space is current space minus what i bought
+      const updates = this.cartItems.map(({ lesson, count }) => {
+        const latest = this.lessons.find(l => l._id === lesson._id) || lesson
+        return { id: lesson._id, space: latest.space - count }
+      })
+      request('/orders', { method: 'POST', body: JSON.stringify(order) })
+        .then(saved => Promise.all(updates.map(u =>
+          request('/lessons/' + u.id, { method: 'PUT', body: JSON.stringify({ space: u.space }) })
+        )).then(() => saved))
+        .then(saved => {
+          this.msg = `Thank you ${order.name}! Your order (${saved._id}) for ${order.lessonIDs.length} space(s) has been submitted.`
+          this.cart = []
+          this.name = ''
+          this.phone = ''
+          return this.loadLessons()
+        })
+        .catch(err => { this.msg = 'Checkout failed: ' + err.message })
     },
   },
 
