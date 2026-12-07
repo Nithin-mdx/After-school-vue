@@ -16,12 +16,29 @@
     </header>
 
     <main>
+      <section class="controls">
+        <label>Sort by
+          <select v-model="sortBy">
+            <option value="topic">Subject</option>
+            <option value="location">Location</option>
+            <option value="price">Price</option>
+            <option value="space">Spaces</option>
+          </select>
+        </label>
+        <label>Order
+          <select v-model="sortOrd">
+            <option value="asc">Ascending</option>
+            <option value="desc">Descending</option>
+          </select>
+        </label>
+      </section>
+
       <p v-if="error" class="error">{{ error }}</p>
       <p v-else-if="lessons.length === 0">No lessons found.</p>
 
-      <!-- v-for makes a card for each lesson -->
+      <!-- v-for makes a card for each lesson in sorted order -->
       <div class="grid">
-        <article v-for="lesson in lessons" :key="lesson._id" class="card">
+        <article v-for="lesson in sortedLessons" :key="lesson._id" class="card">
           <h2><i class="fa-solid" :class="lesson.icon"></i> {{ lesson.topic }}</h2>
           <table class="details">
             <tr><th>Location</th><td>{{ lesson.location }}</td></tr>

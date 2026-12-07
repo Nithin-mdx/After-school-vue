@@ -19,7 +19,21 @@ Vue.createApp({
     return {
       lessons: [],
       error: '',
+      sortBy: 'topic',
+      sortOrd: 'asc',
     }
+  },
+
+  // computed values update by themselves
+  computed: {
+    // sorts lessons by the dropdown asc or desc
+    sortedLessons() {
+      const dir = this.sortOrd === 'asc' ? 1 : -1
+      return [...this.lessons].sort((a, b) => {
+        const x = a[this.sortBy], y = b[this.sortBy]
+        return (typeof x === 'string' ? x.localeCompare(y) : x - y) * dir
+      })
+    },
   },
 
   methods: {
