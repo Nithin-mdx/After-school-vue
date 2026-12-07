@@ -19,6 +19,7 @@ Vue.createApp({
     return {
       lessons: [],
       cart: [], // one item per space
+      showCart: false, // false shows lessons true shows cart
       error: '',
       sortBy: 'topic',
       sortOrd: 'asc',
@@ -36,6 +37,19 @@ Vue.createApp({
         return (typeof x === 'string' ? x.localeCompare(y) : x - y) * dir
       })
     },
+
+    // groups the cart so it shows maths x2
+    cartItems() {
+      const groups = {}
+      for (const lesson of this.cart) {
+        groups[lesson._id] = groups[lesson._id] || { lesson, count: 0 }
+        groups[lesson._id].count++
+      }
+      return Object.values(groups)
+    },
+
+    // total price of the cart
+    total() { return this.cart.reduce((sum, l) => sum + l.price, 0) },
   },
 
   methods: {
@@ -54,6 +68,16 @@ Vue.createApp({
     // adds one space if theres space left
     addToCart(lesson) {
       if (this.spacesLeft(lesson) > 0) this.cart.push(lesson)
+    },
+
+    // removes one so the space comes back
+    removeFromCart(lesson) {
+      this.cart.splice(this.cart.findIndex(l => l._id === lesson._id), 1)
+    },
+
+    // switches between lessons and cart
+    toggleCart() {
+      this.showCart = !this.showCart
     },
   },
 

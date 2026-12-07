@@ -13,9 +13,15 @@
       <div>
         <h1>After School Classes</h1>
       </div>
+      <!-- cart button is off until something is added -->
+      <button class="cart-btn" @click="toggleCart" :disabled="!showCart && cart.length === 0">
+        <template v-if="showCart">Back to lessons</template>
+        <template v-else><i class="fa-solid fa-cart-shopping"></i> Cart ({{ cart.length }})</template>
+      </button>
     </header>
 
-    <main>
+    <!-- lessons page shows when showCart is false -->
+    <main v-if="!showCart">
       <section class="controls">
         <label>Sort by
           <select v-model="sortBy">
@@ -49,6 +55,29 @@
           <button @click="addToCart(lesson)" :disabled="spacesLeft(lesson) === 0">Add to cart</button>
         </article>
       </div>
+    </main>
+
+    <!-- cart page -->
+    <main v-else>
+      <h2>Shopping cart</h2>
+      <p v-if="cart.length === 0">Your cart is empty.</p>
+      <table v-if="cart.length" class="cart">
+        <thead>
+          <tr><th>Lesson</th><th>Location</th><th>Price</th><th>Qty</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr v-for="item in cartItems" :key="item.lesson._id">
+            <td><i class="fa-solid" :class="item.lesson.icon"></i> {{ item.lesson.topic }}</td>
+            <td>{{ item.lesson.location }}</td>
+            <td>£{{ item.lesson.price }}</td>
+            <td>{{ item.count }}</td>
+            <td><button class="remove" @click="removeFromCart(item.lesson)">Remove</button></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr><td colspan="3">Total</td><td colspan="2">£{{ total }}</td></tr>
+        </tfoot>
+      </table>
     </main>
   </div>
 
