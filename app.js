@@ -23,6 +23,9 @@ Vue.createApp({
       error: '',
       sortBy: 'topic',
       sortOrd: 'asc',
+      name: '',
+      phone: '',
+      msg: '', // order confirmation msg
     }
   },
 
@@ -50,6 +53,15 @@ Vue.createApp({
 
     // total price of the cart
     total() { return this.cart.reduce((sum, l) => sum + l.price, 0) },
+
+    // name must be letters only
+    nameValid() { return /^[A-Za-z ]+$/.test(this.name) && this.name.trim() !== '' },
+
+    // phone must be 7 to 15 numbers
+    phoneValid() { return /^\d{7,15}$/.test(this.phone) },
+
+    // checkout only works with items and valid name and phone
+    canCheckout() { return this.cart.length > 0 && this.nameValid && this.phoneValid },
   },
 
   methods: {
@@ -78,6 +90,16 @@ Vue.createApp({
     // switches between lessons and cart
     toggleCart() {
       this.showCart = !this.showCart
+      this.msg = ''
+    },
+
+    // checks the form then shows the msg
+    checkout() {
+      if (!this.canCheckout) return
+      this.msg = `Thank you ${this.name.trim()}! Your order for ${this.cart.length} space(s) has been submitted.`
+      this.cart = []
+      this.name = ''
+      this.phone = ''
     },
   },
 

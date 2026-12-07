@@ -78,6 +78,21 @@
           <tr><td colspan="3">Total</td><td colspan="2">£{{ total }}</td></tr>
         </tfoot>
       </table>
+
+      <!-- v-model links the inputs and checkout needs both valid -->
+      <section class="checkout">
+        <h2>Checkout</h2>
+        <label>Name
+          <input v-model="name" placeholder="Letters only">
+        </label>
+        <small v-if="name && !nameValid" class="error">Name must contain letters only.</small>
+        <label>Phone
+          <input v-model="phone" inputmode="numeric" placeholder="Numbers only">
+        </label>
+        <small v-if="phone && !phoneValid" class="error">Phone must contain numbers only (7–15 digits).</small>
+        <button @click="checkout" :disabled="!canCheckout">Checkout</button>
+      </section>
+      <p v-if="msg" class="message">{{ msg }}</p>
     </main>
   </div>
 
