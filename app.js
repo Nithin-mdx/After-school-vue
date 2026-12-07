@@ -18,6 +18,7 @@ Vue.createApp({
   data() {
     return {
       lessons: [],
+      cart: [], // one item per space
       error: '',
       sortBy: 'topic',
       sortOrd: 'asc',
@@ -29,8 +30,9 @@ Vue.createApp({
     // sorts lessons by the dropdown asc or desc
     sortedLessons() {
       const dir = this.sortOrd === 'asc' ? 1 : -1
+      const value = l => (this.sortBy === 'space' ? this.spacesLeft(l) : l[this.sortBy])
       return [...this.lessons].sort((a, b) => {
-        const x = a[this.sortBy], y = b[this.sortBy]
+        const x = value(a), y = value(b)
         return (typeof x === 'string' ? x.localeCompare(y) : x - y) * dir
       })
     },
@@ -42,6 +44,16 @@ Vue.createApp({
       return request('/lessons')
         .then(data => { this.lessons = data; this.error = '' })
         .catch(err => { this.error = 'Could not load lessons: ' + err.message })
+    },
+
+    // spaces left is db spaces minus whats in my cart
+    spacesLeft(lesson) {
+      return lesson.space - this.cart.filter(l => l._id === lesson._id).length
+    },
+
+    // adds one space if theres space left
+    addToCart(lesson) {
+      if (this.spacesLeft(lesson) > 0) this.cart.push(lesson)
     },
   },
 

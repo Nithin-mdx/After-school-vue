@@ -43,8 +43,10 @@
           <table class="details">
             <tr><th>Location</th><td>{{ lesson.location }}</td></tr>
             <tr><th>Price</th><td>£{{ lesson.price }}</td></tr>
-            <tr><th>Spaces</th><td>{{ lesson.space }}</td></tr>
+            <tr><th>Spaces</th><td :class="{ full: spacesLeft(lesson) === 0 }">{{ spacesLeft(lesson) === 0 ? 'Full' : spacesLeft(lesson) + ' left' }}</td></tr>
           </table>
+          <!-- click is v-on and its disabled at 0 spaces -->
+          <button @click="addToCart(lesson)" :disabled="spacesLeft(lesson) === 0">Add to cart</button>
         </article>
       </div>
     </main>
