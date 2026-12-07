@@ -55,6 +55,8 @@
       <!-- v-for makes a card for each lesson in sorted order -->
       <div class="grid">
         <article v-for="lesson in sortedLessons" :key="lesson._id" class="card">
+          <!-- picture comes from the server images folder -->
+          <img :src="API + '/images/' + lesson.image" :alt="lesson.topic" @error="$event.target.hidden = true">
           <h2><i class="fa-solid" :class="lesson.icon"></i> {{ lesson.topic }}</h2>
           <table class="details">
             <tr><th>Location</th><td>{{ lesson.location }}</td></tr>

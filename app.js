@@ -30,6 +30,7 @@ Vue.createApp({
       msg: '', // order confirmation msg
       error: '',
       requestNo: 0, // stops old search results showing
+      API, // server address for the pictures
     }
   },
 
