@@ -16,7 +16,20 @@
     </header>
 
     <main>
-      <p>{{ lessons.length }} lessons</p>
+      <p v-if="error" class="error">{{ error }}</p>
+      <p v-else-if="lessons.length === 0">No lessons found.</p>
+
+      <!-- v-for makes a card for each lesson -->
+      <div class="grid">
+        <article v-for="lesson in lessons" :key="lesson._id" class="card">
+          <h2><i class="fa-solid" :class="lesson.icon"></i> {{ lesson.topic }}</h2>
+          <table class="details">
+            <tr><th>Location</th><td>{{ lesson.location }}</td></tr>
+            <tr><th>Price</th><td>£{{ lesson.price }}</td></tr>
+            <tr><th>Spaces</th><td>{{ lesson.space }}</td></tr>
+          </table>
+        </article>
+      </div>
     </main>
   </div>
 
