@@ -1,7 +1,4 @@
-// uses local server on my laptop and render on github pages
-const API = ['localhost', '127.0.0.1', ''].includes(location.hostname)
-  ? 'http://localhost:3000'
-  : 'https://M01025886-after-school.onrender.com'
+const API = 'https://M01025886-after-school.onrender.com'
 
 // helper for fetch so i dont repeat code
 // returns the json or throws if the server sends an error

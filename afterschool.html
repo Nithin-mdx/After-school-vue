@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>After School Classes</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
   <script src="https://unpkg.com/vue@3.5.13/dist/vue.global.prod.js"></script>
 </head>
 <body>
@@ -52,7 +53,7 @@
       <p v-if="error" class="error">{{ error }}</p>
       <p v-else-if="lessons.length === 0">No lessons found.</p>
 
-      <!-- v-for makes a card for each lesson in sorted order -->
+      <!-- v-for makes a card for each lesson -->
       <div class="grid">
         <article v-for="lesson in sortedLessons" :key="lesson._id" class="card">
           <!-- picture comes from the server images folder -->
@@ -69,7 +70,7 @@
       </div>
     </main>
 
-    <!-- cart page -->
+    <!-- cart and checkout page -->
     <main v-else>
       <h2>Shopping cart</h2>
       <p v-if="cart.length === 0">Your cart is empty.</p>
